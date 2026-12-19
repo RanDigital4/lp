@@ -1,18 +1,45 @@
-/* RND LP website configuration */
+/* RND LP website configuration
+   Live site: https://lp.rndrandigital.com/  (purana .in domain ab use nahi hota) */
 window.RND_CONFIG = {
+  // Website ka asli (canonical) address. Referral link hamesha isi se banta hai,
+  // chahe page kisi aur address (www, http, github.io) se khula ho.
+  siteUrl: 'https://lp.rndrandigital.com/',
+  // Purane domain. Agar website kabhi in par khule to apne aap .com par bhej di jaayegi (?ref=... ke saath).
+  legacyHosts: ['rndrandigital.in', 'www.rndrandigital.in', 'lp.rndrandigital.in'],
+
   chainId: 56,
   chainHex: '0x38',
   chainName: 'BNB Smart Chain',
-  rpcUrls: ['https://bsc-dataseed.binance.org/','https://bsc.publicnode.com','https://bsc-dataseed-public.bnbchain.org'],
+  // Pehla RPC fail ho to agla apne aap try hota hai.
+  rpcUrls: [
+    'https://bsc-dataseed.bnbchain.org',
+    'https://bsc-dataseed.binance.org',
+    'https://bsc-rpc.publicnode.com',
+    'https://bsc-dataseed1.defibit.io',
+    'https://bsc-dataseed1.ninicoin.io',
+    'https://bsc-dataseed-public.bnbchain.org'
+  ],
   explorer: 'https://bscscan.com',
+
   // Saare addresses lowercase me rakhe gaye hain taaki checksum mismatch se "invalid address" error na aaye.
   locker: '0x86b344c59e9cdfdf11a2becc43cd12d6d3be6e1d',
   rnd: '0xcf1fbf18be9202865bcf88e6349b9d207f75942d',
   usdt: '0x55d398326f99059ff775485246999027b3197955',
   lpPair: '0xd6f291a4dbefa0ff99b07d247aa73ff7c20e9991',
+  rndSymbol: 'RND',
+  rndLogo: 'https://raw.githubusercontent.com/test63947174-cyber/rnd/main/Rnd%20logo.png',
+
+  // Transaction history ke liye: contract deploy hone wala block number (BscScan par contract creation tx me milta hai).
+  // 0 rakhne par sirf haal ke blocks scan hote hain. Positions ki history phir bhi poori dikhti hai.
   deploymentBlock: 0,
-  // Sirf website par dikhane ke liye (smart contract se nahi padha jata). Baad me contract me RND daalne par isse hata sakte hain.
+  historyChunk: 5000,      // ek baar me kitne blocks (public RPC ki limit ke andar)
+  historyMaxChunks: 24,    // kitne chunks peeche tak dekhna hai
+
+  // Reward Reserve:
+  //   null  = contract se LIVE balance padha jaayega (sahi value, recommended)
+  //   2000  = website par sirf yahi number dikhega (contract se nahi)
   displayRewardReserve: 2000,
+
   lockerAbi: [
     'function RND() view returns (address)',
     'function USDT() view returns (address)',
