@@ -111,3 +111,22 @@ h1 em,h2 em{filter:drop-shadow(0 0 16px rgba(54,212,239,.28))}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- v2.1: Hero caption ab logo ke upar nahi chadhta (caption logo ke neeche alag jagah par) ---------- */
+.hero-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;height:auto;min-height:410px;padding:50px 0 10px}
+.hero-logo-ring{flex:none}
+.visual-caption{position:relative;bottom:auto;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+@media(max-width:900px){
+  .hero-visual{min-height:0;gap:54px;padding:46px 0 6px}
+}
+@media(max-width:600px){
+  .hero-visual{gap:48px;padding:40px 0 4px}
+}
+
+/* ---------- v2.1: Phone me "Battery saver / Remove animations" ON ho tab bhi logo dheere-dheere chalta rahe ---------- */
+@media(prefers-reduced-motion:reduce){
+  .hero-logo-ring{animation:rndMobileFloat 7s ease-in-out infinite!important}
+  .hero-logo-ring::before{animation:rndSpin 22s linear infinite!important}
+  .hero-logo-ring::after{animation:rndSpinRev 30s linear infinite!important}
+  .hero-logo-ring img{animation:rndCoin 10s ease-in-out infinite!important}
+}
