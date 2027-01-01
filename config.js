@@ -27,7 +27,7 @@ window.RND_CONFIG = {
   usdt: '0x55d398326f99059ff775485246999027b3197955',
   lpPair: '0xd6f291a4dbefa0ff99b07d247aa73ff7c20e9991',
   rndSymbol: 'RND',
-  rndLogo: 'https://raw.githubusercontent.com/test63947174-cyber/rnd/main/Rnd%20logo.png',
+  rndLogo: 'https://raw.githubusercontent.com/randigital236-cyber/RanDigital/main/RND_Logo_512.png',
 
   // Transaction history ke liye: contract deploy hone wala block number (BscScan par contract creation tx me milta hai).
   // 0 rakhne par sirf haal ke blocks scan hote hain. Positions ki history phir bhi poori dikhti hai.
